@@ -9,7 +9,7 @@ construction and policy instrumentation are outside the timing loop.
 Dispatch lives in EllipPy's binding and calls the published `ellip` scalar
 kernels in both branches. This lets Python-specific constants travel with the
 wheel source without a custom `ellip-rayon` commit or local submodule edits.
-Cargo.lock pins Ellip 1.2.3. The `vendor/ellip` submodule supplies numerical
+Cargo.lock pins the Ellip version. The `vendor/ellip` submodule supplies numerical
 test fixtures from the same published source revision; wheel builds use crates.io.
 Normal builds contain no policy overrides or counters. The public Python API
 is unchanged.
