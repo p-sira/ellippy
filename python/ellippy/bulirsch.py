@@ -8,7 +8,7 @@ Elliptic integral functions in Bulirsch's form.
 from numpy.typing import ArrayLike
 
 from . import ellippy_binding
-from ._common import FloatArray, returnfloat, returnfloat_single
+from ._common import FloatArray
 
 
 def cel(kc: ArrayLike, p: ArrayLike, a: ArrayLike, b: ArrayLike) -> FloatArray | float:
@@ -53,7 +53,7 @@ def cel(kc: ArrayLike, p: ArrayLike, a: ArrayLike, b: ArrayLike) -> FloatArray |
         - Carlson, B. C. “DLMF: Chapter 19 Elliptic Integrals.” Accessed February 19, 2025. https://dlmf.nist.gov/19.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat(ellippy_binding.cel, kc, p, a, b)
+    return ellippy_binding.cel(kc, p, a, b)
 
 
 def cel1(kc: ArrayLike) -> FloatArray | float:
@@ -88,7 +88,7 @@ def cel1(kc: ArrayLike) -> FloatArray | float:
         - Carlson, B. C. “DLMF: Chapter 19 Elliptic Integrals.” Accessed February 19, 2025. https://dlmf.nist.gov/19.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat_single(ellippy_binding.cel1, kc)
+    return ellippy_binding.cel1(kc)
 
 
 def cel2(kc: ArrayLike, a: ArrayLike, b: ArrayLike) -> FloatArray | float:
@@ -128,7 +128,7 @@ def cel2(kc: ArrayLike, a: ArrayLike, b: ArrayLike) -> FloatArray | float:
         - Carlson, B. C. “DLMF: Chapter 19 Elliptic Integrals.” Accessed February 19, 2025. https://dlmf.nist.gov/19.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat(ellippy_binding.cel2, kc, a, b)
+    return ellippy_binding.cel2(kc, a, b)
 
 
 def cel3(kc: ArrayLike, p: ArrayLike) -> FloatArray | float:
@@ -162,7 +162,7 @@ def cel3(kc: ArrayLike, p: ArrayLike) -> FloatArray | float:
         - Bulirsch, R. “Numerical Calculation of Elliptic Integrals and Elliptic Functions. III.” Numerische Mathematik 13, no. 4 (August 1, 1969): 305-15. https://doi.org/10.1007/BF02165405.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 1.2.0. Released October 2, 2026. https://docs.rs/ellip/1.2.0/ellip/index.html.
     """
-    return returnfloat(ellippy_binding.cel3, kc, p)
+    return ellippy_binding.cel3(kc, p)
 
 
 def el1(x: ArrayLike, kc: ArrayLike) -> FloatArray | float:
@@ -202,7 +202,7 @@ def el1(x: ArrayLike, kc: ArrayLike) -> FloatArray | float:
         - Carlson, B. C. “DLMF: Chapter 19 Elliptic Integrals.” Accessed February 19, 2025. https://dlmf.nist.gov/19.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat(ellippy_binding.el1, x, kc)
+    return ellippy_binding.el1(x, kc)
 
 
 def el2(x: ArrayLike, kc: ArrayLike, a: ArrayLike, b: ArrayLike) -> FloatArray | float:
@@ -244,7 +244,7 @@ def el2(x: ArrayLike, kc: ArrayLike, a: ArrayLike, b: ArrayLike) -> FloatArray |
         - Carlson, B. C. “DLMF: Chapter 19 Elliptic Integrals.” Accessed February 19, 2025. https://dlmf.nist.gov/19.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat(ellippy_binding.el2, x, kc, a, b)
+    return ellippy_binding.el2(x, kc, a, b)
 
 
 def el3(x: ArrayLike, kc: ArrayLike, p: ArrayLike) -> FloatArray | float:
@@ -284,4 +284,4 @@ def el3(x: ArrayLike, kc: ArrayLike, p: ArrayLike) -> FloatArray | float:
         - Carlson, B. C. “DLMF: Chapter 19 Elliptic Integrals.” Accessed February 19, 2025. https://dlmf.nist.gov/19.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat(ellippy_binding.el3, x, kc, p)
+    return ellippy_binding.el3(x, kc, p)

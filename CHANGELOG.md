@@ -6,10 +6,9 @@ This version corresponds to Ellip v1.2.3.
 
 **Improvements**
 
-- Reduce parallel batch overhead by writing results into preallocated chunks.
-- Write `ellipke` results directly into separate K and E arrays to reduce memory use.
-- Speed up multi-argument scalar calls with native Python floats.
-- Recalibrate parallel execution and interpreter detachment cutovers across four input layouts.
+- Speed up scalar calls. In local benchmarks, calls with Python floats ran about 2× faster for `ellipk` and nearly 4× faster for `elliprf` and `elliprj`.
+- Reduce overhead for small NumPy arrays and speed up large batches through more efficient parallel execution.
+- Reduce memory use for `ellipke` array calls and cut runtime roughly in half in a benchmark with one million inputs.
 
 ## 1.2.1
 

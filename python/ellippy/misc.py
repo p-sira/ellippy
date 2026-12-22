@@ -8,7 +8,7 @@ Miscellaneous functions related to elliptic integrals.
 from numpy.typing import ArrayLike
 
 from . import ellippy_binding
-from ._common import FloatArray, returnfloat
+from ._common import FloatArray
 
 
 def jacobi_zeta(phi: ArrayLike, m: ArrayLike) -> FloatArray | float:
@@ -50,7 +50,7 @@ def jacobi_zeta(phi: ArrayLike, m: ArrayLike) -> FloatArray | float:
         - Weisstein, Eric W. “Jacobi Zeta Function.” Wolfram Research, Inc. Accessed August 31, 2025. https://mathworld.wolfram.com/JacobiZetaFunction.html.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat(ellippy_binding.jacobi_zeta, phi, m)
+    return ellippy_binding.jacobi_zeta(phi, m)
 
 
 def heuman_lambda(phi: ArrayLike, m: ArrayLike) -> FloatArray | float:
@@ -88,4 +88,4 @@ def heuman_lambda(phi: ArrayLike, m: ArrayLike) -> FloatArray | float:
         - Maddock, John, Paul Bristow, Hubert Holin, and Xiaogang Zhang. “Boost Math Library: Special Functions - Elliptic Integrals.” Accessed August 30, 2025. https://www.boost.org/doc/libs/1_88_0/libs/math/doc/html/math_toolkit/ellint.html.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat(ellippy_binding.heuman_lambda, phi, m)
+    return ellippy_binding.heuman_lambda(phi, m)
