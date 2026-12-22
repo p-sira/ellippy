@@ -72,12 +72,15 @@ def returnfloat_single(func: Callable, arg: ArrayLike) -> FloatArray | float:
 
 
 def returnfloat(func: Callable, *args: ArrayLike) -> FloatArray | float:
-    is_all_scalar = all(map(_is_scalar, args))
+    native_floats = type(args[0]) is float and all(type(x) is float for x in args)
+    is_all_scalar = native_floats or all(map(_is_scalar, args))
 
     if is_all_scalar:
         scalar_fn = _SCALAR_FUNCS.get(func)
         if scalar_fn is not None:
             try:
+                if native_floats:
+                    return scalar_fn(*args)
                 return scalar_fn(*map(float, args))  # type: ignore[arg-type]
             except RuntimeError as e:
                 raise ValueError(e) from None
