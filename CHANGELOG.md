@@ -2,13 +2,17 @@
 
 ## 1.2.2
 
-This version corresponds to Ellip v1.2.3.
+This version corresponds to Ellip v1.2.4.
 
 **Improvements**
 
 - Speed up scalar calls. In local benchmarks, calls with Python floats ran about 2× faster for `ellipk` and nearly 4× faster for `elliprf` and `elliprj`.
 - Reduce overhead for small NumPy arrays and speed up large batches through more efficient parallel execution.
 - Reduce memory use for `ellipke` array calls and cut runtime roughly in half in a benchmark with one million inputs.
+
+**Dependencies**
+
+- Upgrade Ellip to [1.2.4](https://github.com/p-sira/ellip/releases/tag/v1.2.4) for faster Carlson and incomplete Legendre integrals and a numerical fix for `ellippiinc` with a subnormal negative characteristic.
 
 ## 1.2.1
 
