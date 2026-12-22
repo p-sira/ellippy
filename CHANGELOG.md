@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.2
+
+This version corresponds to Ellip v1.2.3.
+
+**Improvements**
+
+- Reduce parallel batch overhead by writing results into preallocated chunks.
+- Write `ellipke` results directly into separate K and E arrays to reduce memory use.
+- Speed up multi-argument scalar calls with native Python floats.
+- Recalibrate parallel execution and interpreter detachment cutovers across four input layouts.
+
 ## 1.2.1
 
 This version corresponds to Ellip v1.2.3.

@@ -1,5 +1,31 @@
 # Reviewed calibration results
 
+## Preallocated batch outputs
+
+After changing Rayon to fill preallocated chunks and removing the intermediate
+pair buffer for `ellipke`, we timed the public Python functions on the Ryzen 5
+4600H with 12 workers. The focused sweep reused the calibration fixtures for all
+24 functions, four layouts and two distributions. At each tested power-of-two
+size, we measured five rounds of forced serial and parallel execution, each
+with the interpreter lock retained and detached. We repeated the comparisons
+with longer timing windows near the proposed cutovers.
+
+Five cutovers moved earlier where the speedup held across layouts at nearby
+sizes. Thirteen moved later where repeated measurements showed that serial
+execution could win at the previous cutover. Some contiguous arrays cross over
+earlier than the selected defaults. Detachment still begins at the parallel
+cutover. The complete table below records the earlier calibration.
+
+In the normal release build, the public API took 6.12 ms for 1,048,576 uniform
+contiguous float64 inputs to `ellipke`, down from 13.49 ms. For `ellipk` at
+32,768 elements, it took 186 µs, down from 592 µs. At the previous `elliprf`
+cutover of 2,048 elements, the later dispatch increased latency from 129 to
+143 µs on contiguous input. At 8,192 elements latency fell from 225 to 95 µs.
+These are medians of 11 timing rounds against the previous release build on
+the same host, with exact agreement on the sampled outputs.
+
+## Previous calibration defaults
+
 Reference: AMD Ryzen 5 4600H, Linux x86-64, 12 Rayon workers, CPython 3.13.3,
 NumPy 2.4.2, release build with LTO. These are conservative reference defaults,
 not optimal thresholds for every input layout or machine.

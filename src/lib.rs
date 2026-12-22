@@ -13,13 +13,29 @@ mod thresholds;
 
 // Both paths call the same scalar kernel and preserve input order. Keeping
 // dispatch here makes thresholds part of the Python wheel's source snapshot.
-fn batch<T: Send>(
+fn chunk_size(n: usize) -> usize {
+    // Leave several chunks per worker for load balancing while keeping
+    // scheduling and cancellation checks out of the per-element loop.
+    n.div_ceil(rayon::current_num_threads() * 4).max(64)
+}
+
+fn batch(
     n: usize,
     parallel: bool,
-    f: impl Fn(usize) -> Result<T, ellip::StrErr> + Sync + Send,
-) -> Result<Vec<T>, ellip::StrErr> {
+    f: impl Fn(usize) -> Result<f64, ellip::StrErr> + Sync + Send,
+) -> Result<Vec<f64>, ellip::StrErr> {
     if parallel {
-        (0..n).into_par_iter().map(f).collect()
+        let mut out = vec![0.0; n];
+        let chunk_size = chunk_size(n);
+        out.par_chunks_mut(chunk_size)
+            .enumerate()
+            .try_for_each(|(chunk, values)| {
+                for (offset, value) in values.iter_mut().enumerate() {
+                    *value = f(chunk * chunk_size + offset)?;
+                }
+                Ok(())
+            })?;
+        Ok(out)
     } else {
         // Explicit loop: exact capacity and no per-element `GenericShunt`
         // adapter, which kept the serial path slower than zipped iterators.
@@ -31,8 +47,34 @@ fn batch<T: Send>(
     }
 }
 
+fn batch_pair(
+    n: usize,
+    parallel: bool,
+    f: impl Fn(usize) -> Result<(f64, f64), ellip::StrErr> + Sync + Send,
+) -> Result<(Vec<f64>, Vec<f64>), ellip::StrErr> {
+    let mut ks = vec![0.0; n];
+    let mut es = vec![0.0; n];
+    if parallel {
+        let chunk_size = chunk_size(n);
+        ks.par_chunks_mut(chunk_size)
+            .zip(es.par_chunks_mut(chunk_size))
+            .enumerate()
+            .try_for_each(|(chunk, (ks, es))| {
+                for (offset, (k, e)) in ks.iter_mut().zip(es).enumerate() {
+                    (*k, *e) = f(chunk * chunk_size + offset)?;
+                }
+                Ok(())
+            })?;
+    } else {
+        for (i, (k, e)) in ks.iter_mut().zip(&mut es).enumerate() {
+            (*k, *e) = f(i)?;
+        }
+    }
+    Ok((ks, es))
+}
+
 macro_rules! compute_batch {
-    ($py:expr, $func:ident, $n:expr, [$($arg:ident),+]) => {{
+    ($batch:ident, $py:expr, $func:ident, $n:expr, [$($arg:ident),+]) => {{
         $(if $arg.len() != $n {
             return Err(PyRuntimeError::new_err(concat!(stringify!($func), ": All arguments must have the same length.")));
         })+
@@ -40,7 +82,7 @@ macro_rules! compute_batch {
         $(let $arg = &$arg[..$n];)+
         let thresholds = thresholds::$func;
         let parallel = execution::should_parallel($n >= thresholds.0);
-        let work = || batch($n, parallel, |i| ellip::$func($($arg[i]),+));
+        let work = || $batch($n, parallel, |i| ellip::$func($($arg[i]),+));
         if execution::should_detach($n >= thresholds.1) {
             $py.detach(work)
         } else {
@@ -59,8 +101,7 @@ macro_rules! impl_py {
     //     Batch functions returning Vec<f64>, with binding-owned dispatch.
     //
     //   tuple { func:scalar:[args], ... }
-    //     Batch functions returning Vec<(f64, f64)>; the result
-    //     is unzipped into two PyArray1s.  Currently: ellipke only.
+    //     Batch functions returning two Vec<f64> outputs.
     // -----------------------------------------------------------------------
     (
         $($rfunc:ident : $rscalar:ident : [$($rargs:ident),+]),* $(,)? ;
@@ -76,7 +117,7 @@ macro_rules! impl_py {
             ) -> PyResult<Bound<'py, PyArray1<f64>>> {
                 $( let $rargs = $rargs.as_slice().map_err(|_| pyo3::exceptions::PyValueError::new_err("Expected contiguous arrays"))?; )*
                 let n = impl_py!(@first_len $($rargs),*);
-                let result = compute_batch!(py, $rfunc, n, [$($rargs),*]);
+                let result = compute_batch!(batch, py, $rfunc, n, [$($rargs),*]);
                 match result {
                     Ok(ans) => Ok(PyArray1::from_vec(py, ans)),
                     Err(e) => Err(PyRuntimeError::new_err(e)),
@@ -101,12 +142,9 @@ macro_rules! impl_py {
             ) -> PyResult<(Bound<'py, PyArray1<f64>>, Bound<'py, PyArray1<f64>>)> {
                 $( let $targs = $targs.as_slice().map_err(|_| pyo3::exceptions::PyValueError::new_err("Expected contiguous arrays"))?; )*
                 let n = impl_py!(@first_len $($targs),*);
-                let result = compute_batch!(py, $tfunc, n, [$($targs),*]);
+                let result = compute_batch!(batch_pair, py, $tfunc, n, [$($targs),*]);
                 match result {
-                    Ok(ans) => {
-                        let (ks, es): (Vec<f64>, Vec<f64>) = ans.into_iter().unzip();
-                        Ok((PyArray1::from_vec(py, ks), PyArray1::from_vec(py, es)))
-                    }
+                    Ok((ks, es)) => Ok((PyArray1::from_vec(py, ks), PyArray1::from_vec(py, es))),
                     Err(e) => Err(PyRuntimeError::new_err(e)),
                 }
             }
