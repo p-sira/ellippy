@@ -57,34 +57,13 @@ uv add ellippy
 ```
 
 ## Features
-- Legendre's complete integrals
-    - `ellipk`: Complete elliptic integral of the first kind (K).
-    - `ellipe`: Complete elliptic integral of the second kind (E).
-    - `ellipke`: Simultaneous computation of the complete elliptic integrals of the first and second kind (K and E).
-    - `ellippi`: Complete elliptic integral of the third kind (Π).
-    - `ellipd`: Complete elliptic integral of Legendre's type (D).
-- Legendre's incomplete integrals
-    - `ellipf`: Incomplete elliptic integral of the first kind (F).
-    - `ellipeinc`: Incomplete elliptic integral of the second kind (E).
-    - `ellippiinc`: Incomplete elliptic integral of the third kind (Π).
-    - `ellipdinc`: Incomplete elliptic integral of Legendre's type (D).
-- Bulirsch's integrals
-    - `cel`: General complete elliptic integral in Bulirsch's form.
-    - `cel1`: Complete elliptic integral of the first kind in Bulirsch's form.
-    - `cel2`: Complete elliptic integral of the second kind in Bulirsch's form.
-    - `cel3`: Complete elliptic integral of the third kind in Bulirsch's form.
-    - `el1`: Incomplete elliptic integral of the first kind in Bulirsch's form.
-    - `el2`: Incomplete elliptic integral of the second kind in Bulirsch's form.
-    - `el3`: Incomplete elliptic integral of the third kind in Bulirsch's form.
-- Carlson's symmetric integrals
-    - `elliprf`: Symmetric elliptic integral of the first kind (RF).
-    - `elliprg`: Symmetric elliptic integral of the second kind (RG).
-    - `elliprj`: Symmetric elliptic integral of the third kind (RJ).
-    - `elliprc`: Degenerate elliptic integral of RF (RC).
-    - `elliprd`: Degenerate elliptic integral of the third kind (RD).
-- Miscellaneous functions
-    - `jacobi_zeta`: Jacobi Zeta function (Z). 
-    - `heuman_lambda`: Heuman Lambda function (Λ0).
+
+- **Legendre complete integrals** include K, E, Π, and D (`ellipk`, `ellipe`, `ellippi`, `ellipd`), plus `ellipke` for K and E together.
+- **Legendre incomplete integrals** include F, E, Π, and D (`ellipf`, `ellipeinc`, `ellippiinc`, `ellipdinc`). The third kind also has a Bulirsch implementation (`ellippiinc_bulirsch`).
+- **Bulirsch complete integrals** include the general form (`cel`) and three specialized forms (`cel1`, `cel2`, `cel3`).
+- **Bulirsch incomplete integrals** cover the first three kinds (`el1`, `el2`, `el3`).
+- **Carlson symmetric integrals** include RF, RG, and RJ (`elliprf`, `elliprg`, `elliprj`), along with the degenerate forms RC and RD (`elliprc`, `elliprd`).
+- **Related functions** include Jacobi zeta (`jacobi_zeta`) and Heuman lambda (`heuman_lambda`).
 
 ## Citation
 
