@@ -8,7 +8,7 @@ Elliptic integral functions in Legendre's form.
 from numpy.typing import ArrayLike
 
 from . import ellippy_binding
-from ._common import FloatArray, returnfloat, returnfloat_single, returntuple
+from ._common import FloatArray
 
 
 def ellipk(m: ArrayLike) -> FloatArray | float:
@@ -50,7 +50,7 @@ def ellipk(m: ArrayLike) -> FloatArray | float:
         - Maddock, John, Paul Bristow, Hubert Holin, and Xiaogang Zhang. “Boost Math Library: Special Functions - Elliptic Integrals.” Accessed April 17, 2025. https://www.boost.org/doc/libs/1_88_0/libs/math/doc/html/math_toolkit/ellint.html.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat_single(ellippy_binding.ellipk, m)
+    return ellippy_binding.ellipk(m)
 
 
 def ellipe(m: ArrayLike) -> FloatArray | float:
@@ -94,7 +94,7 @@ def ellipe(m: ArrayLike) -> FloatArray | float:
         - The SciPy community. “Scipy.Special.Ellipe — SciPy v1.16.0 Manual.” Accessed July 28, 2025. https://docs.scipy.org/doc/scipy-1.16.0/reference/generated/scipy.special.ellipe.html.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat_single(ellippy_binding.ellipe, m)
+    return ellippy_binding.ellipe(m)
 
 
 def ellipke(m: ArrayLike) -> tuple[FloatArray, FloatArray] | tuple[float, float]:
@@ -129,7 +129,7 @@ def ellipke(m: ArrayLike) -> tuple[FloatArray, FloatArray] | tuple[float, float]
     References:
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 1.2.0. Released October 2, 2026. https://docs.rs/ellip/1.2.0/ellip/index.html.
     """
-    return returntuple(ellippy_binding.ellipke, m)
+    return ellippy_binding.ellipke(m)
 
 
 def ellippi(n: ArrayLike, m: ArrayLike) -> FloatArray | float:
@@ -178,7 +178,7 @@ def ellippi(n: ArrayLike, m: ArrayLike) -> FloatArray | float:
         - Maddock, John, Paul Bristow, Hubert Holin, and Xiaogang Zhang. “Boost Math Library: Special Functions - Elliptic Integrals.” Accessed April 17, 2025. https://www.boost.org/doc/libs/1_88_0/libs/math/doc/html/math_toolkit/ellint.html.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat(ellippy_binding.ellippi, n, m)
+    return ellippy_binding.ellippi(n, m)
 
 
 def ellipd(m: ArrayLike) -> FloatArray | float:
@@ -220,7 +220,7 @@ def ellipd(m: ArrayLike) -> FloatArray | float:
         - Maddock, John, Paul Bristow, Hubert Holin, and Xiaogang Zhang. “Boost Math Library: Special Functions - Elliptic Integrals.” Accessed April 17, 2025. https://www.boost.org/doc/libs/1_88_0/libs/math/doc/html/math_toolkit/ellint.html.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat_single(ellippy_binding.ellipd, m)
+    return ellippy_binding.ellipd(m)
 
 
 def ellipf(phi: ArrayLike, m: ArrayLike) -> FloatArray | float:
@@ -264,7 +264,7 @@ def ellipf(phi: ArrayLike, m: ArrayLike) -> FloatArray | float:
         - The MathWorks, Inc. “ellipticF.” Accessed April 21, 2025. https://www.mathworks.com/help/symbolic/sym.ellipticf.html.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat(ellippy_binding.ellipf, phi, m)
+    return ellippy_binding.ellipf(phi, m)
 
 
 def ellipeinc(phi: ArrayLike, m: ArrayLike) -> FloatArray | float:
@@ -309,7 +309,7 @@ def ellipeinc(phi: ArrayLike, m: ArrayLike) -> FloatArray | float:
         - The MathWorks, Inc. “ellipticE.” Accessed April 21, 2025. https://www.mathworks.com/help/symbolic/sym.elliptice.html.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat(ellippy_binding.ellipeinc, phi, m)
+    return ellippy_binding.ellipeinc(phi, m)
 
 
 def ellippiinc(phi: ArrayLike, n: ArrayLike, m: ArrayLike) -> FloatArray | float:
@@ -359,7 +359,7 @@ def ellippiinc(phi: ArrayLike, n: ArrayLike, m: ArrayLike) -> FloatArray | float
         - Wolfram Research. “EllipticPi.” 2022. https://reference.wolfram.com/language/ref/EllipticPi.html.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat(ellippy_binding.ellippiinc, phi, n, m)
+    return ellippy_binding.ellippiinc(phi, n, m)
 
 
 def ellipdinc(phi: ArrayLike, m: ArrayLike) -> FloatArray | float:
@@ -403,7 +403,7 @@ def ellipdinc(phi: ArrayLike, m: ArrayLike) -> FloatArray | float:
         - Maddock, John, Paul Bristow, Hubert Holin, and Xiaogang Zhang. “Boost Math Library: Special Functions - Elliptic Integrals.” Accessed April 17, 2025. https://www.boost.org/doc/libs/1_88_0/libs/math/doc/html/math_toolkit/ellint.html.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat(ellippy_binding.ellipdinc, phi, m)
+    return ellippy_binding.ellipdinc(phi, m)
 
 
 def ellippiinc_bulirsch(
@@ -430,4 +430,4 @@ def ellippiinc_bulirsch(
         - Carlson, B. C. “DLMF: Chapter 19 Elliptic Integrals.” Accessed February 19, 2025. https://dlmf.nist.gov/19.
         - Pornsiriprasert, Sira. Ellip: Elliptic Integrals for Rust. V. 0.5.1. Released October 10, 2025. https://docs.rs/ellip/0.5.1/ellip/index.html.
     """
-    return returnfloat(ellippy_binding.ellippiinc_bulirsch, phi, n, m)
+    return ellippy_binding.ellippiinc_bulirsch(phi, n, m)

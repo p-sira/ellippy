@@ -38,6 +38,18 @@ def test_scalar_return_types():
     assert isinstance(e, float)
 
 
+def test_scalar_dispatch_preserves_conversion_and_rank():
+    class Parameter(float):
+        def __float__(self):
+            return 0.5
+
+    assert ep.ellipk(Parameter(2.0)) == ep.ellipk(0.5)
+    assert isinstance(ep.ellipf(0.25, np.array(0.5)), float)
+    result = ep.ellipf(0.25, np.array([0.5]))
+    assert isinstance(result, np.ndarray)
+    np.testing.assert_array_equal(result, [ep.ellipf(0.25, 0.5)])
+
+
 def test_ellipke_and_cel3():
     # ellipke returns (K, E), which must agree with ellipk and ellipe.
     k, e = ep.ellipke(np.array([0.1, 0.2, 0.3]))
