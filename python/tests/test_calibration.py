@@ -62,9 +62,9 @@ def test_controls_validate_atomically_and_counters_can_be_disabled():
     assert state["gil_branches"] == (0, 0)
 
 
-def test_binding_rejects_noncontiguous_and_mismatched_arrays():
-    with pytest.raises(ValueError, match="contiguous"):
-        binding.ellipk(np.arange(6.0)[::2])
+def test_binding_normalizes_strided_arrays_and_rejects_mismatched_lengths():
+    values = np.linspace(0, 0.9, 6)[::2]
+    np.testing.assert_array_equal(ep.ellipk(values), ep.ellipk(values.tolist()))
     with pytest.raises(ValueError, match="same length"):
         ep.ellipf([0.1, 0.2], [0.3])
 
